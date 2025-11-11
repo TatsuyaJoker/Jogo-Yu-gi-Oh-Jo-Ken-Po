@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- reset css -->
+    <link rel="stylesheet" href="./src/styles/reset.css">
+<!-- framework -->
+    <link rel="stylesheet" href="./src/styles/buttons.css">
+    <link rel="stylesheet" href="./src/styles/containers_and_frames.css">
+
+    <!-- fontes -->
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<!-- favicon -->
+ <link rel="shortcut icon" href="./src/assets/favicon/Favicon.ico" type="image/x-icon">
+
+<!-- main style -->
+    <link rel="stylesheet" href="./src/styles/main.css">
+
+    <title>Yu-Gi-Oh JokenPo</title>
+</head>
+<body>
+
+    <audio id="bgm" loop>
+        <source src="./src/assets/audios/egyptian_duel.mp3" type="audio/mp3" />
+    </audio>
+
+    <!-- Parte que da o caminho do video de fundo -->
+ <div class="bg-video">
+       <video class="video" autoplay loop muted>
+        <source src="./src/assets/video/yugi.mp4" type="video/mp4">
+       </video>
+ </div>
+
+
+ </div>
+
+ <!-- Temos dois container direita e esquerda -->
+  <!-- Dentro do container da esquerda temos 3 menus, e para cada menu uma div -->
+
+ <div class="container">
+    <div class="container__left framed-golden-2">   <!--golden esta no cotainer and frames-->
+        
+        <div class="score_box frame">
+            <span id="score_points">win : 0 | Lose: 0</span>
+        </div>
+        <div class="menu_avatar">
+            <img id="card-image">
+        </div>
+        <div class="card_details frame">
+            <p id="card-name">Selecione</p>
+            <p id="card-type">uma Carta</p>
+        </div>
+      
+
+    </div>
+
+    <!-- container direito onde fica o video de fundo -->
+     <!-- Onde fica as cartas de ambos os jogadores -->
+
+    <div class="container__right">
+        <div class="card-box__container">
+            
+         <div class="card-box framed" id="computer-cards"></div>  <!-- essa frame vem do frames.css -->
+
+
+         <div class="card-versus__container">
+            <div class="versus-top">
+                <div class="card-infield">            <!-- caixa de baixo do jogador -->
+                    <img id="player-field-card"
+                    height="180px" 
+                    width="125px">
+                </div>
+
+                <img height="100px" src="./src/assets/icons/millenium2.png">
+
+             <div class="card-infield">           <!-- Caixa de cima do computador -->
+                    <img id="computer-field-card"
+                    height="180px" 
+                    width="125px">
+                </div>
+            </div>
+            <div class="versus-bottom">                  <!-- Configurações do botão -->
+                <button id="next-duel"
+                class ="rpgui-button"
+                onclick="resetDuel()">GANHOU</button>
+
+            </div>
+         </div>
+
+         <div class="card-box framed" id="player-cards"></div>
+        
+        </div>
+    </div>
+ </div>
+
+
+
+
+
+    <script src="./src/script/engine.js" defer></script>
+</body>
+</html>
